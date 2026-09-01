@@ -1,4 +1,4 @@
-vim.g.netrw_banner = 0
+vim.g.netrw_banner = 1
 
 vim.opt.nu = true
 vim.opt.relativenumber = true
@@ -19,6 +19,8 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.laststatus = 3
 
+vim.opt.termguicolors = true
+
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
@@ -38,5 +40,12 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     callback = function()
         vim.hl.on_yank()
+    end,
+})
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+    pattern = "*.c",
+    callback = function()
+        vim.lsp.buf.format()
     end,
 })

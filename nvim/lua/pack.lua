@@ -6,6 +6,10 @@ vim.pack.add({
     "https://github.com/mason-org/mason.nvim",
     "https://github.com/tpope/vim-fugitive",
     "https://github.com/ibhagwan/fzf-lua",
+    "https://github.com/nvim-lualine/lualine.nvim",
+    'https://github.com/nvim-tree/nvim-web-devicons',
+    "https://github.com/windwp/nvim-autopairs",
+    "https://github.com/mfussenegger/nvim-jdtls",
 })
 
 -- mini files ----
@@ -19,20 +23,8 @@ MiniFiles.setup({
     },
 })
 
-vim.keymap.set("n", "-", "<cmd>lua MiniFiles.open()<CR>", { desc = "Toggle mini file explorer" })
-vim.keymap.set("n", "<leader>-", function()
-    MiniFiles.open(vim.api.nvim_buf_get_name(0), false)
-    MiniFiles.reveal_cwd()
-end, { desc = "Toggle into currently opened file" })
-
 ---- mini notify ----
 require("mini.notify").setup({
-	-- only show messages
-    content = {
-        format = function(notif)
-            return notif.msg
-        end,
-    },
 })
 
 --- mini cmdline completion ---
@@ -52,21 +44,17 @@ require("mini.surround").setup()
 -- | `sn` | Update n_lines |
 -- | `l` / `n` | as suffix for prev/next |
 
---- mini picker ---
-local MiniPick = require("mini.pick")
-local MiniExtra = require("mini.extra")
-MiniPick.setup()
-MiniExtra.setup()
 
 -- keymaps
 vim.keymap.set("n", "<leader>pf", function() MiniPick.builtin.files() end, { desc = "Mini File Picker" })
-vim.keymap.set("n", "<leader>ps", function() MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") }) end, { desc = "Grep word/Search word" })
+vim.keymap.set("n", "<leader>ps", function() MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") }) end,
+    { desc = "Grep word/Search word" })
 vim.keymap.set("n", "<leader>vh", function() MiniPick.builtin.help() end, { desc = "Mini Help" })
 
 vim.keymap.set("n", "<leader>xx", function() MiniExtra.pickers.diagnostic() end, { desc = "Mini Picker Diagnostics" })
 vim.keymap.set("n", "<leader>pk", function() MiniExtra.pickers.keymaps() end, { desc = 'Search keymaps' })
 
---- mini completions --- 
+--- mini completions ---
 require("mini.completion").setup({
     lsp_completion = {
         auto_setup = true,
@@ -85,8 +73,68 @@ MiniSnippets.start_lsp_server({ match = false })
 --- mini diff and fugitive ---
 local MiniDiff = require("mini.diff")
 MiniDiff.setup({
-	source = MiniDiff.gen_source.git({ index = false }),
+    source = MiniDiff.gen_source.git({ index = false }),
 })
 
 vim.keymap.set("n", "<leader>gg", "<cmd>tabnew | Git | only<cr>", { desc = "Fugitive Full Page New Tab" })
 vim.keymap.set("n", "<leader>gd", "<cmd>Gvdiffsplit<CR>", { desc = "Git diff split", })
+
+
+-- lualine
+vim.opt.showmode = false
+require("lualine").setup({
+    options = {
+        icons_enabled = true,
+        theme = 'auto',
+    }
+})
+
+require("nvim-autopairs").setup()
+
+
+-- Java
+vim.lsp.config("jdtls", {
+    settings = {
+        java = {
+
+            -- 1. Gradle / build sync (IMPORTANT)
+            configuration = {
+                updateBuildConfiguration = "automatic",
+            },
+
+            -- 2. Import handling (this is what you want for "auto-import")
+            import = {
+                gradle = {
+                    enabled = true,
+                },
+                maven = {
+                    enabled = true,
+                },
+            },
+
+            -- 3. Completion (needed for import suggestions)
+            completion = {
+                favoriteStaticMembers = {},
+                importOrder = {},
+            },
+
+            -- 4. Run JDTLS on correct JDK (optional but recommended)
+            runtimes = {
+                -- example (adjust path if needed)
+                {
+                    name = "JavaSE-26",
+                    path = "/home/linuxbrew/.linuxbrew/opt/openjdk"
+                }
+            },
+        },
+    },
+
+    handlers = {
+        -- suppress "publish diagnostics / validation documents" spam
+        ["language/status"] = function() end,
+
+        -- optional: also silence progress messages
+        ["$/progress"] = function() end,
+    },
+})
+vim.lsp.enable("jdtls")

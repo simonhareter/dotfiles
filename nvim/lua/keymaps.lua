@@ -21,7 +21,8 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "move up in buffer with cursor 
 vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result cursor centered" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result cursor centered" })
 
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word cursor is on globally" })
+vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
+    { desc = "Replace word cursor is on globally" })
 vim.keymap.set("n", "<leader>X", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
 
 vim.keymap.set("n", "<leader>re", "<cmd>restart<cr>", { desc = "Restart config :restart)" })
@@ -31,3 +32,28 @@ vim.keymap.set("n", "<leader>u", function()
     vim.cmd.packadd("nvim.undotree")
     require("undotree").open()
 end, { desc = "Toggle Builtin Undotree" })
+
+-- fzf lua
+vim.keymap.set("n", "<C-f>", function()
+    require("fzf-lua").files()
+end)
+
+vim.keymap.set("n", "<C-m>", function()
+    require("fzf-lua").lsp_document_symbols();
+end)
+-- ----------------------
+
+vim.keymap.set("n", "<leader>w", ":w<CR>")
+-- lsp keymaps
+vim.keymap.set("n", "<leader>f", function()
+    vim.lsp.buf.format({
+        async = true })
+end)
+
+vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
+
+vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
+
+vim.keymap.set("n", "<leader>o", function()
+    require('jdtls').organize_imports()
+end)
