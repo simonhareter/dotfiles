@@ -1,0 +1,21 @@
+{
+    "workbench.startupEditor": "none",
+    "workbench.statusBar.visible": false,
+    "workbench.activityBar.location": "hidden",
+    "workbench.editor.showTabs": "none",
+    "editor.minimap.enabled": false,
+    "breadcrumbs.enabled": false,
+    "window.menuBarVisibility": "compact",
+    "window.commandCenter": false,
+    "workbench.editor.editorActionsLocation": "hidden",
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "editor.fontSize": 16,
+    "files.autoSave": "afterDelay",
+    "editor.fontFamily": "JetBrainMono Nerd Font, JetBrainsMono",
+    "telemetry.feedback.enabled": false,
+    "workbench.colorTheme": "GitHub Dark",
+    "workbench.colorCustomizations": {},
+    "security.workspace.trust.untrustedFiles": "open",
+    "editor.stickyScroll.enabled": false
+}
