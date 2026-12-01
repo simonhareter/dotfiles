@@ -94,6 +94,33 @@ require("nvim-autopairs").setup()
 
 -- Java
 vim.lsp.config("jdtls", {
+    root_dir = function(bufnr, on_dir)
+        local filename = vim.api.nvim_buf_get_name(bufnr)
+
+        local root = vim.fs.root(filename, {
+            "pom.xml",
+            "build.gradle",
+            "build.gradle.kts",
+            "settings.gradle",
+            "settings.gradle.kts",
+            "gradlew",
+            "mvnw",
+            ".git",
+        })
+
+        if root then
+          on_dir(root)
+          return
+        end
+
+        -- Standalone Java file: use its own path as a synthetic root.
+        local scratch_root = vim.fn.stdpath("cache")
+            .. "/java-scratch/"
+            .. vim.fn.sha256(filename)
+
+        on_dir(scratch_root)
+    end,
+
     settings = {
         java = {
 

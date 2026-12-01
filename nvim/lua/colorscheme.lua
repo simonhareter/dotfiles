@@ -5,6 +5,7 @@ vim.pack.add({
 
 require("black-metal").setup({
     theme = "dark-funeral",
+    transparent = true,
     plugin = {
         lualine = {
             -- Bold lualine_a sections

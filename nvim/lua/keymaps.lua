@@ -54,6 +54,10 @@ vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
 
 vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
 
+vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {
+    desc = "Code actions",
+})
+
 vim.keymap.set("n", "<leader>o", function()
     require('jdtls').organize_imports()
 end)
