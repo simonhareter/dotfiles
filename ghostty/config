@@ -1,15 +1,9 @@
-#theme = nvimDark
-font-family = JetBrainsMono Nerd Font
-font-size = 17
-keybind = cmd+s=text:\x13
-window-height=3000
-window-width=3000
-cursor-style=bar
-cursor-style-blink=false
-background=#000000
-background-opacity=0.97
-
-
-#startup-config
-command = sh -c "/opt/homebrew/bin/tmux attach || /opt/homebrew/bin/tmux"
-
+theme = noctalia
+font-size = 13
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+window-padding-y = 10,10
+window-padding-x = 10,10
+background-opacity = 0.85
+quit-after-last-window-closed = false
